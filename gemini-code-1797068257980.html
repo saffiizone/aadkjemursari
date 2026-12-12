@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connected — AADK JEMURSARI</title>
+  <style>
+    :root {
+      --accent: #ff6a00;
+      --text: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      color: var(--text);
+    }
+
+    #scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-image: url('background.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 32px;
+      will-change: opacity, transform, filter;
+      animation: bgSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.74) 100%);
+      z-index: 0;
+    }
+
+    #scene.dissolving {
+      pointer-events: none;
+      animation: sceneFadeOut 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes bgSmoothIn {
+      0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: scale(1.04);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes elementSmoothIn {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sceneFadeOut {
+      0% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.03);
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+      will-change: opacity, transform;
+    }
+
+    .top-brand {
+      padding-top: 4px;
+      animation: elementSmoothIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .brand-title {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      width: 170px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto;
+    }
+
+    .middle-status {
+      padding: 18px 0;
+      animation: elementSmoothIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    }
+
+    .greeting {
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .connected-status {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .vibe-line {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .location-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 4px;
+      animation: elementSmoothIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+    }
+
+    .finish-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      padding: 15px 44px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 106, 0, 0.06) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      animation: glassBlink 2.2s ease-in-out 1.2s infinite;
+      transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+    }
+
+    @keyframes glassBlink {
+      0%, 100% {
+        opacity: 1;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(255, 106, 0, 0.06) 50%,
+          rgba(255, 255, 255, 0.05) 100%
+        );
+      }
+      50% {
+        opacity: 0.72;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 106, 0, 0.14) 50%,
+          rgba(255, 255, 255, 0.1) 100%
+        );
+      }
+    }
+
+    .finish-btn:hover:not(:disabled) {
+      animation: none;
+      opacity: 1;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 106, 0, 0.14) 55%,
+        rgba(255, 255, 255, 0.09) 100%
+      );
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.32),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .finish-btn:active:not(:disabled) {
+      animation: none;
+      transform: scale(0.97);
+    }
+
+    .finish-btn:disabled {
+      animation: none;
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .footer-brand {
+      margin-top: 24px;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <div class="content" id="contentBlock">
+      <div class="top-brand">
+        <div class="brand-title">AADK</div>
+        <div class="tagline">COFFEE &bull; CONNECT &bull; REPEAT</div>
+        <div class="divider"></div>
+      </div>
+
+      <div class="middle-status">
+        <div id="greetingText" class="greeting">Hey, Guest! &#128075;</div>
+        <div class="connected-status">You're Connected!</div>
+        <p class="vibe-line">"Enjoy Your Internet and Coffee in Good Vibes"</p>
+        <div class="location-label">AADK JEMURSARI</div>
+      </div>
+
+      <div class="bottom-section">
+        <button id="finishBtn" class="finish-btn" type="button">Finish!</button>
+        <div class="footer-brand">Internet Provided by BLiP</div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="dustCanvas"></canvas>
+
+  <script>
+    const guestName = (sessionStorage.getItem("guestName") || "").trim();
+    if (guestName) {
+      document.getElementById("greetingText").textContent = "Hey, " + guestName + "! 👋";
+    }
+
+    const scene = document.getElementById("scene");
+    const contentBlock = document.getElementById("contentBlock");
+    const finishBtn = document.getElementById("finishBtn");
+    const canvas = document.getElementById("dustCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function spawnDustAndDissolve() {
+      const rect = contentBlock.getBoundingClientRect();
+      const particles = [];
+      const colors = ["#ff6a00", "#ff944d", "#ffffff", "#ffd1b3"];
+
+      for (let i = 0; i < 160; i++) {
+        const px = rect.left + Math.random() * rect.width;
+        const py = rect.top + Math.random() * rect.height;
+        const angle = (Math.random() - 0.5) * Math.PI * 1.4 - Math.PI / 2;
+        const speed = 0.8 + Math.random() * 3.4;
+
+        particles.push({
+          x: px,
+          y: py,
+          vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 1.5,
+          vy: Math.sin(angle) * speed - Math.random() * 1.2,
+          size: 1.5 + Math.random() * 3.2,
+          alpha: 0.95,
+          decay: 0.011 + Math.random() * 0.012,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      scene.classList.add("dissolving");
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (p.alpha <= 0) continue;
+          alive = true;
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (alive) {
+          requestAnimationFrame(animate);
+        } else {
+          // Mode test GitHub Pages: kembali ke login.html atau arahkan ke URL tujuan test
+          window.location.href = "login.html";
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    finishBtn.addEventListener("click", function () {
+      finishBtn.disabled = true;
+      spawnDustAndDissolve();
+    });
+  </script>
+</body>
+</html>
