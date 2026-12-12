@@ -201,7 +201,6 @@
   </div>
 
   <script>
-    // Isi URL Web App Google Apps Script jika ingin tes kirim data ke Sheet di GitHub Pages
     const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
     const SITE_NAME = "AADK JEMURSARI (GitHub Test)";
     const NEXT_PAGE = "alogin-lokal.html";
@@ -229,17 +228,21 @@
         return Promise.resolve();
       }
 
-      return Promise.race([
-        fetch(GSHEET_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).catch(function () {}),
-        new Promise(function (resolve) {
-          setTimeout(resolve, 1500);
-        })
-      ]);
+      const req = fetch(GSHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+
+      const timeout = new Promise(function (resolve) {
+        setTimeout(resolve, 4500);
+      });
+
+      return Promise.race([req, timeout]);
     }
 
     form.addEventListener("submit", async function (e) {
@@ -280,3 +283,6 @@
   </script>
 </body>
 </html>
+```[cite: 5]
+
+Tinggal *upload* ulang ke `index.html` di repo lalu coba tes isi form lagi—sudah masuk ke Google Sheets belum bre?
