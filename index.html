@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akses WiFi Hotspot</title>
+  <title>WiFi Access — AADK JEMURSARI</title>
   <style>
     :root {
       --accent: #ff6a00;
@@ -13,7 +13,7 @@
       --error: #ff4d4f;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -38,10 +38,7 @@
     body::before {
       content: '';
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background: rgba(0, 0, 0, 0.55);
       z-index: 0;
     }
@@ -69,7 +66,7 @@
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: #ffffff;
+      color: var(--text);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
     }
 
@@ -124,6 +121,10 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
+    input::placeholder {
+      color: rgba(200, 200, 200, 0.65);
+    }
+
     input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-glow);
@@ -144,16 +145,12 @@
       margin-top: 8px;
     }
 
-    .btn:hover:not(:disabled) {
-      opacity: 0.92;
-    }
-
     .btn:active:not(:disabled) {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
 
     .btn:disabled {
-      opacity: 0.65;
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
@@ -164,25 +161,14 @@
       color: var(--error);
     }
 
-    /* Footer branding */
     .footer-brand {
       margin-top: 22px;
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       text-align: center;
-    }
-
-    .footer-brand .provided {
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .footer-brand .slogan {
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      letter-spacing: 0.3px;
+      font-style: italic;
+      color: var(--accent);
     }
   </style>
 </head>
@@ -193,56 +179,34 @@
     </div>
 
     <span class="badge">Free WiFi Access</span>
-    <h1>Selamat Datang</h1>
-    <p class="desc">Silakan lengkapi nama dan nomor HP aktif untuk mulai menggunakan akses internet.</p>
+    <h1>Welcome!</h1>
+    <p class="desc">Enter your name and active phone number to get online.</p>
 
-    <form id="mikrotikForm" name="login" action="$(link-login-only)" method="post">
-      <input type="hidden" name="dst" value="$(link-orig)" />
-      <input type="hidden" name="popup" value="true" />
-      <input id="mtUsername" type="hidden" name="username" value="GUEST_USER" />
-      <input id="mtPassword" type="hidden" name="password" value="GUEST_PASS" />
-
+    <form id="githubTestForm">
       <div class="form-group">
-        <label for="namaInput">Nama Lengkap</label>
-        <input
-          id="namaInput"
-          type="text"
-          placeholder="Contoh: Gibran"
-          autocomplete="name"
-          required
-        />
+        <label for="namaInput">Your Name</label>
+        <input id="namaInput" type="text" placeholder="Contoh : Gibran" autocomplete="name" required />
       </div>
 
       <div class="form-group">
-        <label for="hpInput">Nomor HP / WhatsApp</label>
-        <input
-          id="hpInput"
-          type="tel"
-          placeholder="Contoh: 081234567890"
-          inputmode="numeric"
-          autocomplete="tel"
-          required
-        />
+        <label for="hpInput">Phone / WhatsApp Number</label>
+        <input id="hpInput" type="tel" placeholder="Contoh : 081234567890" inputmode="numeric" autocomplete="tel" required />
       </div>
 
-      <button id="submitBtn" class="btn" type="submit">Hubungkan Sekarang</button>
+      <button id="submitBtn" class="btn" type="submit">Done</button>
       <div id="statusMsg" class="msg"></div>
     </form>
 
-    <!-- Branding bawah -->
-    <div class="footer-brand">
-      <div class="provided">Internet Provided by BLiP</div>
-      <div class="slogan">Blip apaa ? DoMooore</div>
-<div class="slogan">Nah itu</div>
-    </div>
+    <div class="footer-brand">Internet Provided by BLiP</div>
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
-    const MAC_ADDR = "$(mac)";
-    const IP_ADDR = "$(ip)";
+    // Isi URL Web App Google Apps Script jika ingin tes kirim data ke Sheet di GitHub Pages
+    const GSHEET_WEBHOOK_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+    const SITE_NAME = "AADK JEMURSARI (GitHub Test)";
+    const NEXT_PAGE = "alogin-lokal.html";
 
-    const form = document.getElementById("mikrotikForm");
+    const form = document.getElementById("githubTestForm");
     const namaInput = document.getElementById("namaInput");
     const hpInput = document.getElementById("hpInput");
     const submitBtn = document.getElementById("submitBtn");
@@ -260,7 +224,25 @@
       return clean;
     }
 
-    form.addEventListener("submit", function (e) {
+    function sendToGoogleSheet(payload) {
+      if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
+        return Promise.resolve();
+      }
+
+      return Promise.race([
+        fetch(GSHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {}),
+        new Promise(function (resolve) {
+          setTimeout(resolve, 1500);
+        })
+      ]);
+    }
+
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       statusMsg.textContent = "";
 
@@ -268,41 +250,32 @@
       const hp = normalizePhone(hpInput.value.trim());
 
       if (nama.length < 2 || /^[0-9\s]+$/.test(nama)) {
-        statusMsg.textContent = "Masukkan nama lengkap yang valid.";
+        statusMsg.textContent = "Please enter a valid name.";
         namaInput.focus();
         return;
       }
 
       if (!/^08[0-9]{8,12}$/.test(hp)) {
-        statusMsg.textContent = "Nomor HP harus diawali 08 (10–14 digit).";
+        statusMsg.textContent = "Phone number must start with 08 (10–14 digits).";
         hpInput.focus();
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Menghubungkan...";
+      submitBtn.textContent = "Connecting...";
 
-      const payload = new URLSearchParams({
-        nama: nama,
-        no_hp: hp,
-        mac: MAC_ADDR,
-        ip: IP_ADDR
+      sessionStorage.setItem("guestName", nama);
+
+      await sendToGoogleSheet({
+        timestamp: new Date().toISOString(),
+        site: SITE_NAME,
+        name: nama,
+        phone: hp,
+        mac: "github-pages-test",
+        ip: "browser-client"
       });
 
-      const sendLog = fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: payload.toString()
-      }).catch(function () {});
-
-      const timeoutFallback = new Promise(function (resolve) {
-        setTimeout(resolve, 1200);
-      });
-
-      Promise.race([sendLog, timeoutFallback]).then(function () {
-        form.submit();
-      });
+      window.location.href = NEXT_PAGE;
     });
   </script>
 </body>
